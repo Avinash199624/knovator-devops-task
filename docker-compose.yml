@@ -1,0 +1,34 @@
+version: "3.9"
+services:
+  backend:
+    build: ./step1/backend
+    container_name: knovator-backend
+    ports:
+      - "4000:4000"
+    networks:
+      - appnet
+
+  frontend:
+    build: ./step1/frontend
+    container_name: knovator-frontend
+    ports:
+      - "8080:80"
+    networks:
+      - appnet
+    depends_on:
+      - backend
+
+  nginx-proxy:
+    build: ./step1/nginx
+    container_name: knovator-nginx
+    ports:
+      - "80:80"
+    networks:
+      - appnet
+    depends_on:
+      - frontend
+      - backend
+
+networks:
+  appnet:
+    driver: bridge
